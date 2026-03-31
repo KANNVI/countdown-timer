@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Countdown Timer</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating particles background -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="event-label" id="event-label">Upcoming Event</div>
+      <h1 class="event-name" id="event-heading">COUNT<span>DOWN</span></h1>
+      <p class="event-date-display" id="event-date-display"></p>
+    </div>
+
+    <!-- Countdown cards -->
+    <div class="countdown-grid" id="countdown-grid">
+      <div class="unit-card" id="card-days">
+        <div class="unit-number" id="days">00</div>
+        <div class="unit-label">Days</div>
+      </div>
+      <div class="unit-card" id="card-hours">
+        <div class="unit-number" id="hours">00</div>
+        <div class="unit-label">Hours</div>
+      </div>
+      <div class="unit-card" id="card-minutes">
+        <div class="unit-number" id="minutes">00</div>
+        <div class="unit-label">Minutes</div>
+      </div>
+      <div class="unit-card" id="card-seconds">
+        <div class="unit-number" id="seconds">00</div>
+        <div class="unit-label">Seconds</div>
+      </div>
+    </div>
+
+    <!-- Finished banner (hidden until countdown ends) -->
+    <div class="finished-banner" id="finished-banner">🎉 The Moment Has Arrived! 🎉</div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-meta">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Config panel -->
+    <div class="config-panel">
+      <div class="config-title">⚙ Customize Your Countdown</div>
+      <div class="config-fields">
+
+        <div class="field" style="grid-column: 1 / -1">
+          <label for="input-name">Event Name</label>
+          <input type="text" id="input-name" placeholder="e.g. New Year 2027" maxlength="40"/>
+        </div>
+
+        <div class="field" style="grid-column: 1 / -1">
+          <label for="input-date">Target Date &amp; Time</label>
+          <input type="datetime-local" id="input-date"/>
+        </div>
+
+      </div>
+      <button class="btn-apply" onclick="applyConfig()">START COUNTDOWN</button>
+    </div>
+
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
